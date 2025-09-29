@@ -1,0 +1,451 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LM Demo App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="header">
+            <h1 class="header-title" id="headerTitle">Welcome, Andile</h1>
+            <div class="header-icons">
+                <button class="icon-btn" onclick="toggleNotifications()">
+<svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+                    </svg>
+                </button>
+                <button class="icon-btn" onclick="toggleSideMenu()">
+<svg class="nav-icon" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                    </svg>
+                </button>
+    </div>
+
+    
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="toggleSideMenu()"></div>
+
+    <!-- Notification Popup -->
+    <div class="notification-popup" id="notificationPopup">
+        No new notifications
+    </div>
+</div>
+
+        <div class="content">
+            <!-- HOME TAB -->
+            <div class="tab-content active" id="homeTab">
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Recents</h2>
+                        <a href="#" class="view-all" onclick="switchTab('events')">View all</a>
+                    </div>
+                    <div class="recents-grid">
+                        <div class="event-card">
+                            <div class="event-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 100%22><rect fill=%22%23e74c3c%22 width=%22200%22 height=%22100%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22white%22 font-size=%2220%22 font-weight=%22bold%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>MEDICARE</text></svg>');">
+                                <div class="event-badge">Join Now</div>
+                                <div class="live-badge">Live now</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">MediCare 2025</div>
+                                <div class="event-subtitle">Live • 428 watching</div>
+                            </div>
+                        </div>
+
+                        <div class="event-card">
+                            <div class="event-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('http://static.photos/medical/640x360/1');">
+                                <div class="event-badge">RSVP</div>
+                                <div class="event-date">15 Nov 2025</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">Cardiology Summit</div>
+                                <div class="event-subtitle">Johannesburg • 9:00 AM</div>
+                            </div>
+                        </div>
+
+                        <!--<div class="event-card">
+                            <div class="event-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 100%22><rect fill=%22%2395a5a6%22 width=%22200%22 height=%22100%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22white%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>🩺</text></svg>');">
+                                <div class="event-badge">Learn More</div>
+                                <div class="event-date">01 Oct 2025</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">Telehealth and Friends</div>
+                            </div>
+                        </div>-->
+                    </div>
+                </div>
+
+                <div class="hub-section">
+                    <h2 class="hub-title">Hub</h2>
+                    <div class="hub-grid">
+                <div class="hub-item">Resources</div>
+                <div class="hub-item">Guidelines</div>
+                <div class="hub-item">Studies</div>
+                <div class="hub-item">Tools</div>
+                <div class="hub-item">Directory</div>
+                <div class="hub-item">Training</div>
+</div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">New Blog Posts</h2>
+                    </div>
+                    <div class="posts-grid">
+                        <div class="post-card">New Treatment Options</div>
+                        <div class="post-card">Case Studies</div>
+                        <div class="post-card">Research Updates</div>
+                        <div class="post-card">Industry News</div>
+</div>
+                </div>
+            </div>
+            <!-- EVENTS TAB -->
+            <div class="tab-content" id="eventsTab">
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Upcoming Events</h2>
+                    </div>
+                    <div class="recents-grid">
+                        <div class="event-card">
+                            <div class="event-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('http://static.photos/medical/640x360/1');">
+                                <div class="event-badge">RSVP</div>
+                                <div class="event-date">15 Nov 2025</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">Cardiology Summit</div>
+                                <div class="event-subtitle">Johannesburg • 9:00 AM</div>
+                            </div>
+                        </div>
+                        <div class="event-card">
+                            <div class="event-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('http://static.photos/medical/640x360/2');">
+                                <div class="event-badge">Register</div>
+                                <div class="event-date">22 Nov 2025</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">Pediatric Workshop</div>
+                                <div class="event-subtitle">Cape Town • 2:00 PM</div>
+                            </div>
+                        </div>
+                        <div class="event-card">
+                            <div class="event-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('http://static.photos/medical/640x360/3');">
+                                <div class="event-badge">Virtual</div>
+                                <div class="event-date">30 Nov 2025</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">Telemedicine Webinar</div>
+                                <div class="event-subtitle">Online • 4:00 PM</div>
+                            </div>
+                        </div>
+                        <div class="event-card">
+                            <div class="event-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('http://static.photos/medical/640x360/4');">
+                                <div class="event-badge">Limited</div>
+                                <div class="event-date">05 Dec 2025</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">Surgical Techniques</div>
+                                <div class="event-subtitle">Durban • 10:00 AM</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Live Events</h2>
+                    </div>
+                    <div class="recents-grid">
+                        <div class="event-card">
+                            <div class="event-image" style="background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('http://static.photos/medical/640x360/5');">
+                                <div class="event-badge">Join Now</div>
+                                <div class="live-badge">Live now</div>
+                            </div>
+                            <div class="event-info">
+                                <div class="event-title">Diabetes Management</div>
+                                <div class="event-subtitle">Live • 1,452 watching</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- BLOGS TAB -->
+            <div class="tab-content" id="searchTab">
+                <div class="empty-state">
+                    <div class="empty-icon">🔍</div>
+                    <h3 class="empty-title">Blogs</h3>
+                    <p class="empty-text">View newsletters and educational content.</p>
+                </div>
+            </div>
+            <!-- INBOX TAB -->
+            <div class="tab-content" id="inboxTab">
+                <div class="section">
+                    <div class="section-header">
+                        <h2 class="section-title">Messages</h2>
+                    </div>
+                    <div class="message-list">
+                        <div class="message-item">
+                            <div class="message-avatar" style="background-image: url('http://static.photos/people/200x200/1')"></div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-sender">Dr. Smith</span>
+                                    <span class="message-time">10:30 AM</span>
+                                </div>
+                                <div class="message-preview">Conference details for next week have been updated...</div>
+                            </div>
+                        </div>
+                        <div class="message-item unread">
+                            <div class="message-avatar" style="background-image: url('http://static.photos/people/200x200/2')"></div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-sender">MediCare Team</span>
+                                    <span class="message-time">Yesterday</span>
+                                </div>
+                                <div class="message-preview">Your registration for the Cardiology Summit has been confirmed!</div>
+                            </div>
+                        </div>
+                        <div class="message-item">
+                            <div class="message-avatar" style="background-image: url('http://static.photos/people/200x200/3')"></div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-sender">PharmaCorp</span>
+                                    <span class="message-time">2 days ago</span>
+                                </div>
+                                <div class="message-preview">New research findings on hypertension treatments available...</div>
+                            </div>
+                        </div>
+                        <div class="message-item">
+                            <div class="message-avatar" style="background-image: url('http://static.photos/people/200x200/4')"></div>
+                            <div class="message-content">
+                                <div class="message-header">
+                                    <span class="message-sender">Dr. Jones</span>
+                                    <span class="message-time">3 days ago</span>
+                                </div>
+                                <div class="message-preview">Let's discuss the patient case we saw last week...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EVENT DETAIL TAB -->
+            <div class="tab-content" id="eventDetailTab">
+                <div class="event-detail-hero" style="background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)), url('http://static.photos/medical/640x360/1');">
+                    <div class="event-detail-overlay">
+                        <h1 class="event-detail-title">Cardiology Summit 2025</h1>
+                        <div class="event-detail-meta">
+                            <span>📍 Johannesburg</span>
+                            <span>📅 15 Nov 2025</span>
+                            <span>🕘 9:00 AM SAST</span>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="event-detail-content">
+                    <div class="event-detail-section">
+                        <h2 class="event-detail-section-title">About This Event</h2>
+                        <p class="event-detail-text">We are excited to announce the Cardiology Summit 2025, taking place on 15 November 2025 at 9:00 AM (SAST) in Johannesburg, South Africa. This premier event brings together leading cardiologists, healthcare professionals, and researchers to explore the latest innovations, treatments, and breakthroughs in cardiovascular health.</p>
+                    </div>
+
+                    <div class="event-detail-section">
+                        <h2 class="event-detail-section-title">What You'll Experience</h2>
+                        <ul class="event-detail-list">
+                            <li>Gain insights from world-class experts in cardiology and cardiovascular medicine</li>
+                            <li>Explore cutting-edge research, treatments, and technologies shaping the future of heart care</li>
+                            <li>Connect with a global community of professionals passionate about advancing heart health</li>
+                        </ul>
+                    </div>
+
+                    <div class="event-detail-section">
+                        <h2 class="event-detail-section-title">Attendance Options</h2>
+                        <p class="event-detail-text">Whether you're attending in person or tuning in online, the summit offers a unique opportunity to be part of this important conversation. We're live streaming the entire summit, so you can join from anywhere in the world.</p>
+                    </div>
+
+                    <div class="event-detail-section">
+                        <h2 class="event-detail-section-title">Event Details</h2>
+                        <p class="event-detail-text"><strong>Date:</strong> 15 November 2025</p>
+                        <p class="event-detail-text"><strong>Time:</strong> 9:00 AM (SAST)</p>
+                        <p class="event-detail-text"><strong>Location:</strong> Johannesburg, South Africa (Live & Online)</p>
+                    </div>
+
+                    <div style="height: 100px;"></div>
+                </div>
+
+                <div class="event-detail-actions" id="eventActions">
+                    <button class="event-action-btn primary" onclick="rsvpEvent()">RSVP Now</button>
+                    <button class="event-action-btn secondary" onclick="declineEvent()">Decline</button>
+                </div>
+            </div>
+
+            <!-- LIVE STREAM TAB -->
+            <div class="tab-content" id="liveStreamTab">
+                <div class="livestream-container">
+                    <div class="livestream-header">
+                        <div class="livestream-title">MediCare 2025</div>
+                        <button class="livestream-close" onclick="closeLiveStream()">×</button>
+                    </div>
+
+                    
+
+                    <div class="livestream-video" id="livestreamVideo" style="background: url('doctor_stream.gif') center/cover;">
+
+                    <div class="livestream-info">
+                        <div class="livestream-avatar" style="background-image: url('http://static.photos/people/200x200/1');"></div>
+                        <div>
+                            <div class="livestream-username">Username<sup>th</sup></div>
+                        </div>
+                        <div class="livestream-live-badge">LIVE</div>
+                        <div class="livestream-viewers">
+                            <span>👁</span>
+                            <span id="viewerCount">428</span>
+                        </div>
+                    </div>
+
+                    <div class="livestream-comments" id="livestreamComments">
+                        <div class="livestream-comment">
+                            <span class="livestream-comment-user">User 1:</span>
+                            Great session! 👏
+                        </div>
+                        <div class="livestream-comment">
+                            <span class="livestream-comment-user">User 2:</span>
+                            Very informative content
+                        </div>
+                        <div class="livestream-comment">
+                            <span class="livestream-comment-user">User 3:</span>
+                            Thanks for sharing this!
+                        </div>
+                    </div>
+
+                    <div class="livestream-controls">
+                        <div class="livestream-actions">
+                            <button class="livestream-action-btn" id="likeBtn" onclick="likeLiveStream()">
+                                ❤️
+                            </button>
+                            <button class="livestream-action-btn" onclick="toggleMenu()">
+                                ⋮
+                            </button>
+                        </div>
+                        <div class="livestream-input-container">
+                            <input type="text" class="livestream-input" id="commentInput" placeholder="Add a comment..." onkeypress="handleCommentKeyPress(event)">
+                            <button class="livestream-send-btn" onclick="sendComment()">
+                                ➤
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Side Menu -->
+        <div class="side-menu" id="sideMenu">
+            <div class="side-menu-header">
+                <h3>Account</h3>
+                <button class="side-menu-close" onclick="toggleSideMenu()">×</button>
+            </div>
+
+            <div class="user-profile">
+                <div class="user-avatar" style="background-image: url('http://static.photos/people/200x200/5')"></div>
+                <div class="user-info">
+                    <div class="user-name">Dr. Andile Ndlovu</div>
+                    <div class="user-email">andile.ndlovu@example.com</div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">Account</div>
+                <div class="menu-item">
+                    <div class="menu-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 12C14.21 12 16 10.21 16 8C16 5.79 14.21 4 12 4C9.79 4 8 5.79 8 8C8 10.21 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="#2563eb"/>
+                        </svg>
+                    </div>
+                    <div class="menu-item-label">Profile</div>
+                    <div class="menu-item-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M11 16H13V18H11V16ZM12 4C7.584 4 4 7.584 4 12C4 16.416 7.584 20 12 20C16.416 20 20 16.416 20 12C20 7.584 16.416 4 12 4ZM12 18C8.688 18 6 15.312 6 12C6 8.688 8.688 6 12 6C15.312 6 17.9999 8.688 17.9999 12C17.9999 15.312 15.312 18 12 18ZM12 8C10.896 8 10 8.896 10 10H14C14 8.896 13.104 8 12 8Z" fill="#2563eb"/>
+                        </svg>
+                    </div>
+                    <div class="menu-item-label">Help & Support</div>
+                    <div class="menu-item-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM19 19H5V5H19V19ZM12 10.5C13.84 10.5 15.5 9.44 15.5 8C15.5 6.5 13.84 5.5 12 5.5C10.16 5.5 8.5 6.56 8.5 8C8.5 9.5 10.16 10.5 12 10.5ZM7 17C7 14.66 10.33 14 12 14C13.67 14 17 14.66 17 17V18H7V17Z" fill="#2563eb"/>
+                        </svg>
+                    </div>
+                    <div class="menu-item-label">Preferences</div>
+                    <div class="menu-item-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">General</div>
+                <div class="menu-item">
+                    <div class="menu-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.58 20 4 16.42 4 12C4 7.58 7.58 4 12 4C16.42 4 20 7.58 20 12C20 16.42 16.42 20 12 20Z" fill="#2563eb"/>
+                            <path d="M12.5 7H11V13L16.2 16.2L17 14.9L12.5 12.2V7Z" fill="#2563eb"/>
+                        </svg>
+                    </div>
+                    <div class="menu-item-label">History</div>
+                    <div class="menu-item-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M19 3H14.82C14.4 1.84 13.3 1 12 1C10.7 1 9.6 1.84 9.18 3H5C3.9 3 3 3.9 3 5V19C3 20.1 3.9 21 5 21H19C20.1 21 21 20.1 21 19V5C21 3.9 20.1 3 19 3ZM12 3C12.55 3 13 3.45 13 4C13 4.55 12.55 5 12 5C11.45 5 11 4.55 11 4C11 3.45 11.45 3 12 3ZM19 19H5V5H7V8H17V5H19V19Z" fill="#2563eb"/>
+                        </svg>
+                    </div>
+                    <div class="menu-item-label">Saved</div>
+                    <div class="menu-item-arrow">›</div>
+                </div>
+            </div>
+
+            <div class="menu-item" style="color: #dc3545; margin-top: 30px;">
+                <div class="menu-item-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M17 7L15.59 8.41L18.17 11H8V13H18.17L15.59 15.58L17 17L22 12L17 7ZM4 5H12V3H4C2.9 3 2 3.9 2 5V19C2 20.1 2.9 21 4 21H12V19H4V5Z" fill="#dc3545"/>
+                    </svg>
+                </div>
+                <div class="menu-item-label">Sign Out</div>
+                <div class="menu-item-arrow">›</div>
+            </div>
+        </div>
+
+        <nav class="nav-bar">
+            <div class="nav-item active" onclick="switchTab('home')">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                <span class="nav-label">HOME</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('events')">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                </svg>
+                <span class="nav-label">EVENTS</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('search')">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <span class="nav-label">BLOGS</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('inbox')">
+                <svg class="nav-icon" viewBox="0 0 24 24">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                <span class="nav-label">INBOX</span>
+            </div>
+        </nav>
+    </div>
+    <script src="js/script.js" defer></script>
+</body>
+</html>
